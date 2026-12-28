@@ -31,8 +31,13 @@ const JOGOS = [
   { nome: "100 Hidden Frogs", id: 1806840, platinado: true, zerado: true },
   
   // ------------------------------ ZERADOS: ---------------------------------
-  { nome: "Wednesdays", id: 2747770, zerado: true },
   { nome: "STAR WARS Battlefront II", id: 1237950, zerado: true },
+  { nome: "Titanfall 2", id: 1237970, zerado: true },
+  { nome: "Warhammer 40,000: Space Marine 2", id: 2183900, zerado: true },
+  { nome: "Need for Speed Heat", id: 1222680, zerado: true },
+  { nome: "Plants vs. Zombies: Garden Warfare 2", id: 1922560, zerado: true },
+  { nome: "911 Operator", id: 503560, zerado: true },
+  { nome: "Wednesdays", id: 2747770, zerado: true },
 
 
   // Exemplos (apague as duas barras para usar):
