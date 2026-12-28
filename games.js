@@ -36,6 +36,12 @@ const JOGOS = [
   { nome: "Warhammer 40,000: Space Marine 2", id: 2183900, zerado: true },
   { nome: "Need for Speed Heat", id: 1222680, zerado: true },
   { nome: "Plants vs. Zombies: Garden Warfare 2", id: 1922560, zerado: true },
+  { nome: "Watch Dogs 2", id: 447040, zerado: true },
+  { nome: "The Crew 2", id: 646910, zerado: true },
+  { nome: "Call of Duty: Advanced Warfare", id: 209650, zerado: true },
+  { nome: "DEATH STRANDING", id: 1850570, zerado: true },
+  { nome: "LEGO Star Wars: A Saga Skywalker", id: 920210, zerado: true },
+  { nome: "Coffee Talk: Episode 2 - Hibiscus & Butterfly", id: 1663220, zerado: true },
   { nome: "911 Operator", id: 503560, zerado: true },
   { nome: "Wednesdays", id: 2747770, zerado: true },
 
