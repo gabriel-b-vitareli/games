@@ -45,6 +45,14 @@ const JOGOS = [
   { nome: "911 Operator", id: 503560, zerado: true },
   { nome: "Wednesdays", id: 2747770, zerado: true },
 
+  // ------------------------------ QUERO: ---------------------------------
+  { nome: "Red Dead Redemption", id: 2668510, quero: true },
+  { nome: "STAR WARS Jedi: Survivor", id: 1774580, quero: true },
+  { nome: "The Last of Us Part I", id: 1888930, quero: true },
+  { nome: "The Last of Us Part II Remastered", id: 2531310, quero: true },
+  { nome: "Cuphead", id: 268910, quero: true },
+  { nome: "Cult of the Lamb", id: 1313140, quero: true },
+
 
   // Exemplos (apague as duas barras para usar):
   // { nome: "Nome do jogo", id: 000, zerado: true },
