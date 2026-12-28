@@ -23,6 +23,10 @@ const JOGOS = [
   { nome: "Max: The Curse of Brotherhood", id: 255390, platinado: true },
   { nome: "Fractured Minds", id: 688740, platinado: true },
   { nome: "KIKI", id: 2142680, platinado: true },
+  { nome: "Wednesdays", id: 2747770, platinado: true },
+  { nome: "Mushroom Cats", id: 1071120, platinado: true },
+  { nome: "100 Hidden Frogs", id: 1806840, platinado: true },
+
   // Exemplos (apague as duas barras para usar):
   // { nome: "Nome do jogo", id: 000, zerado: true },
   // { nome: "Outro jogo", id: 000, quero: true },
