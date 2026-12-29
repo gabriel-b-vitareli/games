@@ -26,9 +26,46 @@ function capa(j) {
 function card(j) {
   const a = document.createElement("a");
   a.className = "card"; a.href = link(j); a.target = "_blank"; a.rel = "noopener";
-  a.innerHTML = `<span>${j.nome}</span>`;
+  a.innerHTML = `<span>${j.nome}</span><small>${detalhes(j)}</small>`;
   a.prepend(capa(j));
   return a;
+}
+
+// Junta seus dados com os da Steam; o que você escreveu tem prioridade
+const extra = typeof STEAM === "undefined" ? {} : STEAM;
+JOGOS.forEach(j => {
+  for (const [k, v] of Object.entries(extra[j.id] || {})) j[k] ??= v;
+});
+
+const reais = v => v === 0 ? "Grátis" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function detalhes(j) {
+  return [
+    j.nota != null && `★ ${j.nota}`,
+    j.metacritic && `MC ${j.metacritic}`,
+    j.lancamento?.slice(0, 4),
+    j.quero && (j.tenho ? "Na conta" : j.preco != null && reais(j.preco))
+  ].filter(Boolean).join(" · ");
+}
+
+// [rótulo, valor do jogo, começa do maior?]
+const ordens = {
+  padrao: ["Ordem padrão"],
+  nome: ["Ordem alfabética", j => j.nome, false],
+  nota: ["Minha nota", j => j.nota, true],
+  metacritic: ["Metacritic", j => j.metacritic, true],
+  lancamento: ["Data de lançamento", j => j.lancamento, true],
+  preco: ["Preço", j => j.tenho ? null : j.preco, false]
+};
+// Jogos sem o dado ficam sempre no fim
+function ordenar(jogos, chave, inverter) {
+  const [, valor, maior] = ordens[chave];
+  if (!valor) return inverter ? [...jogos].reverse() : jogos;
+  const sinal = (maior ? -1 : 1) * (inverter ? -1 : 1);
+  return [...jogos].sort((a, b) => {
+    const x = valor(a), y = valor(b);
+    if (x == null || y == null) return (x == null) - (y == null);
+    return sinal * (typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y);
+  });
 }
 
 const listas = {
@@ -72,31 +109,56 @@ if (pagina === "inicio") {
   }
 } else {
   const jogos = listas[pagina];
-  let filtro = "todos";
+  let filtro = "todos", inverter = false, visiveis = [];
+
+  if (pagina === "quero") {
+    $("#sortear").insertAdjacentHTML("beforebegin", [["todos", "Todos"], ["tenho", "Já tenho"], ["comprar", "Preciso comprar"]]
+      .map(([f, n]) => `<button class="filtro" data-f="${f}" aria-pressed="${f === "todos"}">${n}</button>`).join(""));
+  }
+  $(".barra").insertAdjacentHTML("beforeend",
+    `<select id="ordem" aria-label="Ordenar por">${Object.entries(ordens)
+      .filter(([k]) => k !== "preco" || pagina === "quero")
+      .map(([k, [n]]) => `<option value="${k}">${n}</option>`).join("")}</select>
+     <button id="inverter" aria-pressed="false">⇅ Inverter</button>`);
+
+  const passa = {
+    todos: () => true,
+    platina: j => j.platinado,
+    sem: j => !j.platinado,
+    tenho: j => j.tenho,
+    comprar: j => !j.tenho
+  };
   const mostrar = () => {
     const termo = $("#busca").value.toLowerCase();
-    const visiveis = jogos.filter(j => j.nome.toLowerCase().includes(termo) &&
-      (filtro === "todos" || (filtro === "platina") === !!j.platinado));
+    visiveis = ordenar(jogos.filter(j => j.nome.toLowerCase().includes(termo) && passa[filtro](j)),
+      $("#ordem").value, inverter);
     $(".grade").replaceChildren(...visiveis.map(card));
     if (!visiveis.length) $(".grade").innerHTML = '<p class="vazio">Nenhum jogo encontrado.</p>';
+    $("#sorteado").textContent = "";
+    if (pagina === "quero") $("#sortear").disabled = !visiveis.length;
   };
   $("#total").textContent = jogos.length;
-  $("#busca").oninput = mostrar;
+  $("#busca").oninput = $("#ordem").onchange = mostrar;
+  $("#inverter").onclick = e => {
+    inverter = !inverter;
+    e.currentTarget.setAttribute("aria-pressed", inverter);
+    mostrar();
+  };
   document.querySelectorAll(".filtro").forEach(b => b.onclick = () => {
     filtro = b.dataset.f;
     document.querySelectorAll(".filtro").forEach(o => o.setAttribute("aria-pressed", o === b));
     mostrar();
   });
   mostrar();
+
   if (pagina === "quero") {
-    $("#sortear").disabled = !jogos.length;
     $("#sortear").onclick = () => {
-      $("#busca").value = ""; mostrar();
-      const i = Math.floor(Math.random() * jogos.length);
+      mostrar();
+      const i = Math.floor(Math.random() * visiveis.length);
       const escolhido = $(".grade").children[i];
       escolhido.classList.add("sorteada");
       escolhido.scrollIntoView({ block: "center", behavior: "smooth" });
-      $("#sorteado").textContent = `O próximo é ${jogos[i].nome}.`;
+      $("#sorteado").textContent = `O próximo é ${visiveis[i].nome}.`;
     };
   }
 }
