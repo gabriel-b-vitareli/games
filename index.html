@@ -3,37 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jogos de Gabriel Braga Vitareli</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>Jogos · Gabriel Braga Vitareli</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <strong>Gabriel Braga Vitareli</strong>
-  <nav><a href="#platinados">Platinados</a><a href="#zerados">Zerados</a><a href="#quero">Quero jogar</a><a href="https://github.com/gabriel-b-vitareli">GitHub</a></nav>
-</header>
+<body data-pagina="inicio">
+<header></header>
 <main>
-  <section aria-label="Jogos favoritos">
-    <h1>Meus favoritos</h1>
-    <a id="palco" target="_blank" rel="noopener"><img id="arte" alt=""><span><b id="posicao"></b><span id="titulo"></span></span></a>
-    <div id="seletor"></div>
-  </section>
-  <section>
-    <h2>Jogando agora</h2>
-    <img class="steam" src="https://steampresence.gabriel-braga-vitareli23.workers.dev/api/steam?id=76561199230991691" alt="Status atual na Steam">
-  </section>
-  <section id="platinados"><h2>Platinados <small></small></h2><div class="grade"></div></section>
-  <section id="zerados">
-    <h2>Zerados <small></small></h2>
-    <input id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar jogo zerado">
-    <div class="grade"></div>
-  </section>
-  <section id="quero">
-    <h2>Quero jogar <small></small></h2>
-    <button id="sortear">Sortear o próximo</button>
-    <p id="sorteado" aria-live="polite"></p>
-    <div class="grade"></div>
-  </section>
+<section class="hero" aria-label="Jogos favoritos">
+  <img id="arte" alt="">
+  <div class="info"><p id="posicao"></p><h1 id="titulo"></h1><a id="abrir" class="botao" target="_blank" rel="noopener">Ver página do jogo</a></div>
+  <div id="seletor"></div>
+</section>
+<div class="corpo">
+  <h2>Coleções</h2>
+  <div id="colecoes"></div>
+  <h2>Jogando agora</h2>
+  <img src="https://steampresence.gabriel-braga-vitareli23.workers.dev/api/steam?id=76561199230991691" alt="Status atual na Steam">
+</div>
 </main>
 <script src="games.js"></script>
 <script src="script.js"></script>
