@@ -35,6 +35,7 @@ const JOGOS = [
   { nome: "Titanfall 2", id: 1237970, zerado: true },
   { nome: "Warhammer 40,000: Space Marine 2", id: 2183900, zerado: true },
   { nome: "Need for Speed Heat", id: 1222680, zerado: true },
+  { nome: "Need for Speed Payback", id: 1262580, zerado: true },
   { nome: "Plants vs. Zombies: Garden Warfare 2", id: 1922560, zerado: true },
   { nome: "Watch Dogs 2", id: 447040, zerado: true },
   { nome: "The Crew 2", id: 646910, zerado: true },
