@@ -113,4 +113,12 @@
     carregar(0);
     play();
   }
+
+  // Temas: cada um mora em temas/<nome-do-jogo>/ (tema.css e tema.js)
+  const TEMAS = ["helldivers-2"];
+  if (TEMAS.includes(slug(jogo))) {
+    const base = `temas/${slug(jogo)}/tema`;
+    document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${base}.css?v=12">`);
+    document.body.append(Object.assign(document.createElement("script"), { src: `${base}.js?v=12` }));
+  }
 })();

@@ -1,0 +1,122 @@
+/* Só o conteúdo (main) é tematizado. Cabeçalho e player ficam no padrão do portfólio. */
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap");
+.hd2 main{--painel:#14181ae8;--linha:#3d4238;--am:#ffe100;font-family:"Chakra Petch",sans-serif}
+.hd2 main :is(h1,h2,h3){font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.hd2 .topo{min-height:78vh;overflow:hidden}
+.hd2 .topo::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(#0000 0 3px,#0004 4px)}
+.hd2 .topo>img:not(.soldado){animation:zoom 20s ease-in-out infinite alternate}
+.hd2 .topo h1{color:var(--am);font-size:clamp(2.8rem,9vw,6rem)}
+.emblema{display:block;width:70px;margin-top:16px;animation:flutuar 4s ease-in-out infinite}
+.selo{display:inline-block;margin:0 16px 0 0;padding:4px 12px;border:2px solid var(--am);color:var(--am);transform:rotate(-2deg);text-transform:uppercase}
+.faixa{overflow:hidden;white-space:nowrap;background:var(--am);color:#000;font-weight:700;padding:8px 0}
+.faixa span{display:inline-block;animation:correr 30s linear infinite}
+.hd2 .platina h2{border-left:8px solid var(--am);padding-left:12px}
+.hd2 :is(dl div,#avaliacao,.frentes .faccao,.ops article){background:var(--painel);border:1px solid var(--linha);border-radius:0;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.hd2 #avaliacao{padding:8px 24px}
+.hd2 dd{color:var(--am)}
+.paisagens{display:flex;gap:10px;height:300px}
+.cena{flex:1;background-size:cover;background-position:center;transition:flex .5s;border-bottom:4px solid var(--am)}
+.cena:hover{flex:3}
+.gifs,.frentes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gifs img{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--linha)}
+.platina h2:has(+.gifs:empty),.gifs:empty{display:none}
+.surge{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s}.surge.visto{opacity:1;translate:0}
+.ceu{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ceu i{position:absolute;top:0;width:3px;height:90px;background:linear-gradient(#0000,#ff8a00,#fff);animation:cair linear infinite}
+.ceu b{position:absolute;top:0;width:4px;height:4px;background:#ff9d2e;animation:subir linear infinite}
+/* z-index abaixo do cabeçalho e do player, para não cobri-los */
+#efeito{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0}
+#efeito.explosao{animation:boom 1.2s;background:radial-gradient(circle,#fff,#ffb000 30%,#ff3b0088 55%,#0000 75%)}
+#efeito.laser{animation:varrer 1.6s;background:linear-gradient(90deg,#0000 46%,#f33 49%,#fff,#f33 51%,#0000 54%)}
+#efeito.pod{animation:pousar 1s ease-in;background:linear-gradient(#0000,#ff8a00,#fff) center/14px 45% no-repeat}
+.tremer{animation:tremer .12s 8}
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes cair{from{transform:translateY(-20vh)}to{transform:translateY(120vh)}}
+@keyframes subir{from{transform:translateY(105vh);opacity:1}to{transform:translate(60px,20vh);opacity:0}}
+@keyframes correr{to{transform:translateX(-50%)}}
+@keyframes flutuar{50%{transform:translateY(-10px)}}
+@keyframes boom{15%{opacity:1}}
+@keyframes varrer{0%{opacity:1;transform:translateX(-60%)}100%{opacity:1;transform:translateX(60%)}}
+@keyframes pousar{0%{opacity:1;transform:translateY(-100%)}90%{opacity:1;transform:none}}
+@keyframes tremer{25%{translate:8px -4px}75%{translate:-8px 4px}}
+@media(max-width:700px){.paisagens{height:200px}}
+@media(prefers-reduced-motion:reduce){.ceu,#efeito,.invasao span,.invasao i{display:none}.hd2 main *{animation:none!important}}
+
+/* Fundo: sua imagem (fundo.jpg) escurecida, grade tática e névoa em movimento */
+body.hd2::before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(#0a0c0dc4,#0a0c0de8),url("../../../media/platinas/helldivers-2/tema/fundo.jpg") center/cover,radial-gradient(circle at 20% 80%,#6b3a10,#0000 55%),#0a0c0d}
+body.hd2::after{content:"";position:fixed;inset:-50%;z-index:-2;pointer-events:none;background:repeating-linear-gradient(0deg,#ffe1000a 0 1px,#0000 1px 60px),repeating-linear-gradient(90deg,#ffe1000a 0 1px,#0000 1px 60px),radial-gradient(ellipse at 40% 50%,#ff8a0018,#0000 35%),radial-gradient(ellipse at 65% 40%,#4bd2ff14,#0000 30%);animation:nevoa 40s ease-in-out infinite alternate}
+@keyframes nevoa{to{transform:translate(8%,6%)}}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ops article{padding:0 16px 16px}
+.ops b{background:var(--am);color:#000;padding:2px 8px;font-size:.8rem}
+.ops small{color:var(--suave)}
+.ops blockquote{margin:0;border-left:3px solid var(--am);padding-left:10px}
+#terminal{max-width:460px;margin:auto}
+.titulo-t{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.titulo-t span{background:#3a4148cc;padding:6px 14px;font-weight:700;letter-spacing:1px}
+.titulo-t output{color:#e0524a;flex:1}
+#terminal ul{list-style:none;padding:0}
+#terminal li{display:flex;gap:12px;align-items:center;padding:7px 10px;margin-bottom:3px;background:#1d2328b3;transition:.2s}
+#terminal li.fora{opacity:.3;translate:-10px}
+.icone{width:46px;height:46px;flex:none;border:2px solid var(--cor);background:#000a}
+.icone img{width:100%;height:100%;object-fit:contain;display:block}
+#terminal strong{font-size:.95rem;text-transform:uppercase;letter-spacing:.5px}
+#terminal li p{margin:2px 0 0;min-height:20px;display:flex;gap:5px}
+.seta{width:17px;height:17px;background:#fff;clip-path:polygon(50% 0,100% 50%,68% 50%,68% 100%,32% 100%,32% 50%,0 50%)}
+.seta[data-d="→"]{rotate:90deg}.seta[data-d="↓"]{rotate:180deg}.seta[data-d="←"]{rotate:270deg}
+.seta.on{background:var(--am);opacity:.55}
+#terminal li.vindo strong,#terminal li.vindo p{color:#ff5a50}
+#terminal li.espera{color:#8b939b}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);gap:4px;justify-content:center}
+.dpad button{height:46px;border-radius:4px;padding:0}
+.dpad button:first-child{grid-column:2}
+.dpad button:nth-child(2){grid-column:1}
+
+.terra{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;overflow:hidden;border:1px solid var(--linha);background:radial-gradient(1px 1px at 20% 30%,#fff,#0000) 0 0/90px 90px,radial-gradient(1px 1px at 70% 60%,#fff9,#0000) 0 0/140px 140px,radial-gradient(circle at 30% 50%,#10283f,#04070c 70%)}
+.orbita{position:relative;flex:1 1 420px;height:380px;display:grid;place-items:center;isolation:isolate}
+.orbita>*{grid-area:1/1}
+.orbita>span{color:#888}
+.globo-real{position:relative;width:270px;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:1;box-shadow:0 0 50px #4bb8ff88}
+.globo-real:not(:has(img)){visibility:hidden}
+.globo-real img{width:100%;height:100%;object-fit:cover;scale:1.03}
+.globo-real::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -55px -30px 70px #000d,inset 8px 6px 24px #bfe6ffaa}
+.ficha-terra{flex:1 1 220px;border-left:4px solid var(--am);padding-left:16px}
+.ficha-terra small{color:var(--am);text-transform:uppercase}
+.ficha-terra h3{font-size:2.2rem;margin:4px 0}
+.dpad button{display:grid;place-items:center}
+.dpad .seta{width:24px;height:24px}
+.dpad button:active .seta{background:#000}
+.hd2 main .minerio{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;margin-top:16px;padding:12px 20px;border-radius:0;text-align:left;border:1px solid #c9d3e3;background:linear-gradient(110deg,#1c232b 40%,#5b6a78 50%,#1c232b 60%) 0 0/250% 100%;animation:brilho 4s linear infinite}
+.minerio span{grid-row:span 2;width:80px;height:80px;display:grid;place-items:center}
+.minerio img{max-width:80px;max-height:80px;filter:drop-shadow(0 0 10px #dff4ff)}
+.minerio b{align-self:end;font-size:1.2rem;text-transform:uppercase}
+.minerio small{align-self:start;color:#c9d3e3}
+.minerio.coletado img{animation:coletar .7s}
+@keyframes brilho{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes coletar{40%{transform:scale(1.35) rotate(12deg)}}
+
+.destroyer{z-index:3;width:180px;justify-self:start;align-self:start;margin:30px 0 0 4%;filter:drop-shadow(0 8px 12px #000);animation:pairar 9s ease-in-out infinite}
+.cartaz{position:relative;aspect-ratio:2/3;margin:0 -16px;overflow:hidden;background:#000}
+.cartaz img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cartaz img.borrado{object-fit:cover;filter:blur(18px) brightness(.45);scale:1.15}
+.cartaz b{position:absolute;left:8px;bottom:8px}
+.hd2 main .faccao{padding:20px;color:var(--texto);text-align:center;transition:transform .25s}
+.hd2 main .faccao:hover{transform:translateY(-8px);border-color:var(--am)}
+.faccao img{height:140px;max-width:100%;object-fit:contain}
+.faccao h3{margin:10px 0 0}
+.invasao{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;box-shadow:inset 0 0 140px var(--cor);animation:alerta 1s ease-in-out 5}
+.invasao p{position:absolute;top:90px;left:50%;translate:-50%;width:max-content;max-width:90%;margin:0;padding:8px 28px;background:#5a0000e6;border:2px solid var(--cor);color:#ffe100;font:700 1.2rem "Chakra Petch",sans-serif;text-align:center;text-transform:uppercase}
+.invasao span{position:absolute;bottom:0;width:11%;animation:emergir 3.8s both}
+.invasao span img{width:100%;display:block}
+.invasao.automatos span{animation-name:descer}
+.invasao.iluminados span{bottom:30%;animation-name:dobra}
+.invasao i{position:absolute;left:0;width:90px;height:4px;background:var(--cor);box-shadow:0 0 12px var(--cor);opacity:0}
+.invasao.automatos i{animation:tiro .9s linear 5}
+.invasao.terminideos i{width:10px;height:10px;border-radius:50%;animation:tiro 2.5s ease-in 2}
+.invasao.iluminados i{width:100%;height:1px;animation:alerta .6s 8}
+@keyframes pairar{50%{translate:12px -8px}}
+@keyframes alerta{50%{opacity:.75}}
+@keyframes emergir{0%{transform:translateY(110%)}25%,75%{transform:none}100%{transform:translateY(110%)}}
+@keyframes descer{0%{transform:translateY(-110vh)}30%,80%{transform:none}100%{transform:translateY(110%)}}
+@keyframes dobra{0%{transform:scale(0);filter:brightness(6)}20%,80%{transform:none;filter:none}100%{transform:scaleY(0);filter:brightness(6)}}
+@keyframes tiro{0%{opacity:1;transform:translateX(-100px)}100%{opacity:1;transform:translateX(105vw)}}

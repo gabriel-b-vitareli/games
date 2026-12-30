@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s);
 // Caminho até a raiz do site ("../" dentro de platinas/)
 const raiz = document.body.dataset.raiz || "";
+
 const slug = j => j.slug || j.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const loja = j => j.link || `https://store.steampowered.com/app/${j.id}/`;
