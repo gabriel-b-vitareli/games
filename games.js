@@ -56,6 +56,17 @@ const JOGOS = [
   { nome: "The Last of Us Part II Remastered", id: 2531310, quero: true, tenho: false },
   { nome: "Cuphead", id: 268910, quero: true, tenho: false },
   { nome: "Cult of the Lamb", id: 1313140, quero: true, tenho: false },
+  { nome: "Call of Duty: Modern Warfare 4", id: 4435490, quero: true, tenho: false },
+  { nome: "LEGO Batman: The Legacy of the Cavaleiro das Trevas", id: 2215200, quero: true, tenho: false },
+  { nome: "Atomic Heart", id: 668580, quero: true, tenho: false },
+  { nome: "DEATH STRANDING 2: ON THE BEACH", id: 3280350, quero: true, tenho: false },
+  { nome: "Forza Horizon 6", id: 2483190, quero: true, tenho: false },
+  { nome: "Marvel's Spider-Man Remastered", id: 1817070, quero: true, tenho: false },
+  { nome: "Marvel's Spider-Man 2", id: 2651280, quero: true, tenho: false },
+  { nome: "Outer Wilds", id: 753640, quero: true, tenho: false },
+  { nome: "Rise of the Tomb Raider", id: 391220, quero: true, tenho: true },
+  { nome: "Shadow of the Tomb Raider", id: 750920, quero: true, tenho: true },
+  { nome: "Tomb Raider Game of the Year", id: 203160, quero: true, tenho: true}
 
 
 ];
