@@ -1,5 +1,12 @@
 const $ = s => document.querySelector(s);
-const link = j => j.link || `https://store.steampowered.com/app/${j.id}/`;
+// Caminho até a raiz do site ("../" dentro de platinas/)
+const raiz = document.body.dataset.raiz || "";
+const slug = j => j.slug || j.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const loja = j => j.link || `https://store.steampowered.com/app/${j.id}/`;
+// Platinado abre a própria página; os outros abrem a loja
+const link = j => j.platinado ? `${raiz}platinas/${slug(j)}.html` : loja(j);
+const abrirEm = (a, j) => { a.href = link(j); a.target = j.platinado ? "_self" : "_blank"; };
 const steam = (j, arquivo) => j.id && `https://cdn.cloudflare.steamstatic.com/steam/apps/${j.id}/${arquivo}`;
 
 // Tenta cada endereço até um carregar
@@ -8,7 +15,7 @@ function imagem(img, fontes) {
   img.onerror = () => fila.length ? img.src = fila.shift() : img.onerror = null;
   img.src = fila.shift();
 }
-const capas = j => [j.capa && `media/${j.capa}`, steam(j, "header.jpg")];
+const capas = j => [j.capa && `${raiz}media/${j.capa}`, steam(j, "header.jpg")];
 
 const poster = j => [steam(j, "library_600x900.jpg"), ...capas(j)];
 
@@ -25,7 +32,7 @@ function capa(j) {
 
 function card(j) {
   const a = document.createElement("a");
-  a.className = "card"; a.href = link(j); a.target = "_blank"; a.rel = "noopener";
+  a.className = "card"; a.rel = "noopener"; abrirEm(a, j);
   a.innerHTML = `<span>${j.nome}</span><small>${detalhes(j)}</small>`;
   a.prepend(capa(j));
   return a;
@@ -76,15 +83,15 @@ const listas = {
 const nomes = { platinados: "Platinados", zerados: "Zerados", quero: "Quero jogar" };
 const pagina = document.body.dataset.pagina;
 
-$("header").innerHTML = `<a class="marca" href="index.html">Gabriel Braga Vitareli</a><nav>${
+$("header").innerHTML = `<a class="marca" href="${raiz}index.html">Gabriel Braga Vitareli</a><nav>${
   Object.entries({ inicio: "Início", ...nomes }).map(([id, n]) =>
-    `<a href="${id === "inicio" ? "index" : id}.html"${id === pagina ? ' aria-current="page"' : ""}>${n}</a>`).join("")
+    `<a href="${raiz}${id === "inicio" ? "index" : id}.html"${id === pagina ? ' aria-current="page"' : ""}>${n}</a>`).join("")
 }<a href="https://github.com/gabriel-b-vitareli">GitHub</a></nav>`;
 
 if (pagina === "inicio") {
   const favoritos = JOGOS.filter(j => j.favorito).sort((a, b) => a.favorito - b.favorito);
   const escolher = (j, botao) => {
-    $("#abrir").href = link(j);
+    abrirEm($("#abrir"), j);
     $("#titulo").textContent = j.nome;
     $("#posicao").textContent = `Favorito #${j.favorito}`;
     imagem($("#arte"), [steam(j, "library_hero.jpg"), ...capas(j)]);
@@ -107,7 +114,7 @@ if (pagina === "inicio") {
     a.querySelector(".leque").append(...jogos.slice(-3).map(capa));
     $("#colecoes").append(a);
   }
-} else {
+} else if (listas[pagina]) {
   const jogos = listas[pagina];
   let filtro = "todos", inverter = false, visiveis = [];
 
@@ -128,7 +135,28 @@ if (pagina === "inicio") {
     tenho: j => j.tenho,
     comprar: j => !j.tenho
   };
+  // Lembra busca, filtro e ordem ao voltar de uma página de platina
+  const chave = `filtros-${pagina}`;
+  try {
+    const salvo = JSON.parse(sessionStorage.getItem(chave));
+    if (salvo) {
+      $("#busca").value = salvo.busca;
+      filtro = salvo.filtro;
+      inverter = salvo.inverter;
+      const opcao = $(`#ordem input[value="${salvo.ordem}"]`);
+      if (opcao) opcao.checked = true;
+      $("#ordem summary").textContent = ordens[$("#ordem input:checked").value][0];
+      $("#inverter").setAttribute("aria-pressed", inverter);
+      document.querySelectorAll(".filtro").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filtro));
+    }
+  } catch {}
+
   const mostrar = () => {
+    try {
+      sessionStorage.setItem(chave, JSON.stringify({
+        busca: $("#busca").value, filtro, inverter, ordem: $("#ordem input:checked").value
+      }));
+    } catch {}
     const termo = $("#busca").value.toLowerCase();
     visiveis = ordenar(jogos.filter(j => j.nome.toLowerCase().includes(termo) && passa[filtro](j)),
       $("#ordem input:checked").value, inverter);
