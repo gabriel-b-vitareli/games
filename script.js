@@ -41,8 +41,8 @@ const reais = v => v === 0 ? "Grátis" : v.toLocaleString("pt-BR", { style: "cur
 function detalhes(j) {
   return [
     j.nota != null && `★ ${j.nota}`,
-    j.metacritic && `MC ${j.metacritic}`,
     j.lancamento?.slice(0, 4),
+    j.metacritic && `Metacritic ${j.metacritic}`,
     j.quero && (j.tenho ? "Na conta" : j.preco != null && reais(j.preco))
   ].filter(Boolean).join(" · ");
 }
@@ -116,9 +116,9 @@ if (pagina === "inicio") {
       .map(([f, n]) => `<button class="filtro" data-f="${f}" aria-pressed="${f === "todos"}">${n}</button>`).join(""));
   }
   $(".barra").insertAdjacentHTML("beforeend",
-    `<select id="ordem" aria-label="Ordenar por">${Object.entries(ordens)
+    `<details id="ordem" class="menu"><summary aria-label="Ordenar por">Ordem padrão</summary><div>${Object.entries(ordens)
       .filter(([k]) => k !== "preco" || pagina === "quero")
-      .map(([k, [n]]) => `<option value="${k}">${n}</option>`).join("")}</select>
+      .map(([k, [n]]) => `<label><input type="radio" name="ordem" value="${k}"${k === "padrao" ? " checked" : ""}>${n}</label>`).join("")}</div></details>
      <button id="inverter" aria-pressed="false">⇅ Inverter</button>`);
 
   const passa = {
@@ -131,14 +131,29 @@ if (pagina === "inicio") {
   const mostrar = () => {
     const termo = $("#busca").value.toLowerCase();
     visiveis = ordenar(jogos.filter(j => j.nome.toLowerCase().includes(termo) && passa[filtro](j)),
-      $("#ordem").value, inverter);
+      $("#ordem input:checked").value, inverter);
     $(".grade").replaceChildren(...visiveis.map(card));
     if (!visiveis.length) $(".grade").innerHTML = '<p class="vazio">Nenhum jogo encontrado.</p>';
     $("#sorteado").textContent = "";
     if (pagina === "quero") $("#sortear").disabled = !visiveis.length;
   };
   $("#total").textContent = jogos.length;
-  $("#busca").oninput = $("#ordem").onchange = mostrar;
+  $("#busca").oninput = mostrar;
+  const menu = $("#ordem");
+  menu.onchange = () => {
+    menu.querySelector("summary").textContent = ordens[menu.querySelector(":checked").value][0];
+    mostrar();
+  };
+  // Fecha ao escolher com o mouse, ao clicar fora ou com Esc/Enter
+  document.addEventListener("click", e => {
+    if (!menu.contains(e.target) || (e.target.matches("input") && e.detail)) menu.open = false;
+  });
+  menu.onkeydown = e => {
+    if (e.key === "Escape" || (e.key === "Enter" && e.target.matches("input"))) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  };
   $("#inverter").onclick = e => {
     inverter = !inverter;
     e.currentTarget.setAttribute("aria-pressed", inverter);
