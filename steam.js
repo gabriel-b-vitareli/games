@@ -194,5 +194,56 @@ const STEAM = {
   "lancamento": "2022-08-11",
   "metacritic": 82,
   "preco": 25.98
+ },
+ "4435490": {
+  "lancamento": "2026-10-22",
+  "metacritic": 84,
+  "preco": 209.3
+ },
+ "2215200": {
+  "lancamento": "2026-05-22",
+  "metacritic": 84,
+  "preco": 179.99
+ },
+ "668580": {
+  "lancamento": "2023-02-20",
+  "metacritic": 76,
+  "preco": 39.98
+ },
+ "3280350": {
+  "lancamento": "2026-03-19",
+  "preco": 267.93
+ },
+ "2483190": {
+  "lancamento": "2026-05-18",
+  "preco": 224.25
+ },
+ "1817070": {
+  "lancamento": "2022-08-12",
+  "preco": 99.96
+ },
+ "2651280": {
+  "lancamento": "2025-01-30",
+  "preco": 167.43
+ },
+ "753640": {
+  "lancamento": "2020-06-18",
+  "metacritic": 85,
+  "preco": 33.99
+ },
+ "391220": {
+  "lancamento": "2016-02-09",
+  "metacritic": 86,
+  "preco": 12.49
+ },
+ "750920": {
+  "lancamento": "2018-09-14",
+  "metacritic": 77,
+  "preco": 16.64
+ },
+ "203160": {
+  "lancamento": "2013-03-04",
+  "metacritic": 86,
+  "preco": 8.34
  }
 };
