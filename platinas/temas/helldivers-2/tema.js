@@ -59,7 +59,7 @@
   // [nome, código, efeito, ícone, cor]
   const codigos = [["Reinforce", "↑↓→←↑", "pod", "reinforce", "#d9c56a"], ["Resupply", "↓↓↑→", "pod", "resupply", "#d9c56a"],
     ["Eagle Rearm", "↑↑←↑→", "", "eagle-rearm", "#d9c56a"], ["Eagle Cluster Bomb", "↑→↓↓→", "explosao", "cluster-bomb", "#e0524a"],
-    ["Eagle 500KG Bomb", "↑←↓↓↓", "explosao", "bomba-500kg", "#e0524a"], ["Machine Gun Sentry", "↓↑→→↑", "pod", "mg-sentry", "#67a75a"],
+    ["Eagle 500KG Bomb", "↑→↓↓↓", "explosao", "bomba-500kg", "#e0524a"], ["Machine Gun Sentry", "↓↑→→↑", "pod", "mg-sentry", "#67a75a"],
     ["Recoilless Rifle", "↓←→→←", "pod", "recoilless", "#58b7d6"], ["Orbital Gatling Barrage", "→↓←↑↑", "explosao", "gatling-barrage", "#e0524a"]];
   const setas = c => [...c].map(d => `<i class="seta" data-d="${d}"></i>`).join("");
 
