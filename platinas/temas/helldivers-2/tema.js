@@ -48,10 +48,10 @@
   ];
   // Minha nave: troque nomes, siglas, cores e coloque os PNGs em tema/tripulacao/
   const tripulacao = [
-    { nome: "Gabriel", sigla: "M1", cor: "#ffd23f", foto: "m1.png" },
-    { nome: "Tripulante 2", sigla: "P2", cor: "#6c9cff", foto: "p2.png" },
-    { nome: "Tripulante 3", sigla: "B3", cor: "#e78bea", foto: "b3.png" },
-    { nome: "Tripulante 4", sigla: "P4", cor: "#8be05a", foto: "p4.png" }
+    { nome: "Mandalorian1910", sigla: "M2", cor: "#ff8c08", foto: "m2.png" },
+    { nome: "CømbineElite#818", sigla: "C3", cor: "#FF0096FF", foto: "c3.png" },
+    { nome: "GuiWilliam25", sigla: "G1", cor: "#8be05a", foto: "g1.png" },
+    { nome: "Pietro", sigla: "P2", cor: "#6c9cff", foto: "p2.png" }
   ];
   const frentes = [["Terminídeos", "terminideos", "Espalhe a democracia. E o inseticida."],
     ["Autômatos", "automatos", "Máquinas não votam."],
