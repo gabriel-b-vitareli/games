@@ -9,9 +9,17 @@
     a.play().catch(() => {});
   };
 
-  // Ícone da aba só nesta página
-  document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove());
-  document.head.insertAdjacentHTML("beforeend", `<link rel="icon" href="${BASE}tema/favicon.ico">`);
+  // Ícone da aba só nesta página: usa o primeiro arquivo que existir
+  const icones = [`${BASE}tema/favicon.ico`, `${BASE}tema/favicon.png`, `${BASE}tema/favicon.ico.ico`,
+    `${BASE}favicon.ico`, "../favicon.ico"];
+  const teste = new Image();
+  teste.onload = () => {
+    document.querySelectorAll('link[rel~="icon"]').forEach(l => l.remove());
+    document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: `${teste.src}?v=${Date.now()}` }));
+  };
+  teste.onerror = () => icones.length ? teste.src = icones.shift()
+    : console.warn("Ícone não encontrado: coloque em media/platinas/helldivers-2/tema/favicon.ico");
+  teste.onerror();
 
   // Céu (cápsulas e brasas), águia cruzando e camada de efeitos
   const particulas = (tag, n, t) => Array.from({ length: n }, (_, i) =>
@@ -38,6 +46,13 @@
     { nome: "TCS+", quando: "A partir de junho de 2026 · Operation Celestial Fence", foto: "op-tcs.jpg", status: "Barreira em disputa",
       fato: "Rede de torres que espalha Termicide 2.0 contra os Terminídeos, erguida em planetas como Fronteria, Turing e Achird III, e depois alvo de sabotagem.", relato: "" }
   ];
+  // Minha nave: troque nomes, siglas, cores e coloque os PNGs em tema/tripulacao/
+  const tripulacao = [
+    { nome: "Gabriel", sigla: "M1", cor: "#ffd23f", foto: "m1.png" },
+    { nome: "Tripulante 2", sigla: "P2", cor: "#6c9cff", foto: "p2.png" },
+    { nome: "Tripulante 3", sigla: "B3", cor: "#e78bea", foto: "b3.png" },
+    { nome: "Tripulante 4", sigla: "P4", cor: "#8be05a", foto: "p4.png" }
+  ];
   const frentes = [["Terminídeos", "terminideos", "Espalhe a democracia. E o inseticida."],
     ["Autômatos", "automatos", "Máquinas não votam."],
     ["Iluminados", "iluminados", "Eles voltaram. Nós também."]];
@@ -53,6 +68,11 @@
     <div class="terra">
       <div class="orbita"><span>super-terra.png</span><div class="globo-real">${img("super-terra.png")}</div>${img("destroyer.png", "destroyer")}</div>
       <div class="ficha-terra"><small>Setor Sol · Metrópole</small><h3>Super Terra</h3><p>Planeta natal da humanidade e capital da Federação da Super Terra, governada pela Democracia Gerenciada.</p></div>
+    </div>
+    <h2>Minha nave</h2>
+    <div class="nave">
+      <div class="casco">${img("destroyer.png")}<h3>N.S.T Cavaleira da Superterra</h3></div>
+      <div class="tripulacao">${tripulacao.map(t => `<article style="--c:${t.cor}"><div>${img("tripulacao/" + t.foto)}</div><b>${t.sigla}</b><span>${t.nome}</span></article>`).join("")}</div>
     </div>
     <h2>Operações em que lutei</h2>
     <div class="ops">${operacoes.map(o => `<article><div class="cartaz">${img(o.foto, "borrado")}${img(o.foto)}<b>${o.status}</b></div>
@@ -171,8 +191,11 @@
     }, 5000);
   });
 
+  // Este jogo não se "zera": tira a caixa da ficha
+  document.querySelectorAll(".platina dl div").forEach(d => d.querySelector("dt").textContent === "Vezes zerado" && d.remove());
+
   // Seções surgem ao rolar a página
   const surgir = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("visto")));
-  document.querySelectorAll(".platina h2, .terra, .ops, .paisagens, .frentes, #terminal")
+  document.querySelectorAll(".platina h2, .terra, .nave, .ops, .paisagens, .frentes, #terminal")
     .forEach(el => { el.classList.add("surge"); surgir.observe(el); });
 })();

@@ -21,6 +21,7 @@
       <h2>Avaliação</h2><div id="avaliacao"></div>
       <h2>O print que marcou</h2><figure id="print"></figure>
       <section id="galeria" hidden><h2>Galeria</h2><div class="galeria"></div></section>
+      <section id="clipes" hidden><h2>Clipes</h2><div class="clipes"></div></section>
       <div id="extras"></div>
     </div>`;
 
@@ -60,6 +61,18 @@
       legenda.textContent = f.legenda;
       figura.append(legenda);
     }
+    return figura;
+  }));
+
+  // Clipes: aceita "clipe.mp4" ou { arquivo: "clipe.mp4", legenda: "..." }
+  const clipes = (p.clipes || []).map(c => typeof c === "string" ? { arquivo: c } : c);
+  $("#clipes").hidden = !clipes.length;
+  $(".clipes").append(...clipes.map(c => {
+    const figura = document.createElement("figure");
+    const video = Object.assign(document.createElement("video"),
+      { src: pasta + c.arquivo, controls: true, preload: "metadata", playsInline: true });
+    figura.append(video);
+    if (c.legenda) figura.append(Object.assign(document.createElement("figcaption"), { textContent: c.legenda }));
     return figura;
   }));
 
@@ -110,6 +123,20 @@
     // Easter egg: dois cliques no nome repetem a música atual
     titulo.ondblclick = () => { audio.loop = !audio.loop; atualizar(); };
 
+    // A música pausa enquanto um clipe toca e volta depois
+    let retomar = false;
+    const tocando = () => [...document.querySelectorAll("video")].some(v => !v.paused);
+    document.addEventListener("play", e => {
+      if (e.target.tagName !== "VIDEO") return;
+      retomar ||= !audio.paused;
+      audio.pause();
+      document.querySelectorAll("video").forEach(v => v !== e.target && v.pause());
+    }, true);
+    const voltarMusica = () => setTimeout(() => {
+      if (retomar && !tocando()) { retomar = false; play(); }
+    }, 100);
+    document.addEventListener("pause", e => e.target.tagName === "VIDEO" && voltarMusica(), true);
+
     carregar(0);
     play();
   }
@@ -118,7 +145,7 @@
   const TEMAS = ["helldivers-2"];
   if (TEMAS.includes(slug(jogo))) {
     const base = `temas/${slug(jogo)}/tema`;
-    document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${base}.css?v=12">`);
-    document.body.append(Object.assign(document.createElement("script"), { src: `${base}.js?v=12` }));
+    document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${base}.css?v=13">`);
+    document.body.append(Object.assign(document.createElement("script"), { src: `${base}.js?v=13` }));
   }
 })();

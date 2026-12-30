@@ -120,3 +120,17 @@ body.hd2::after{content:"";position:fixed;inset:-50%;z-index:-2;pointer-events:n
 @keyframes descer{0%{transform:translateY(-110vh)}30%,80%{transform:none}100%{transform:translateY(110%)}}
 @keyframes dobra{0%{transform:scale(0);filter:brightness(6)}20%,80%{transform:none;filter:none}100%{transform:scaleY(0);filter:brightness(6)}}
 @keyframes tiro{0%{opacity:1;transform:translateX(-100px)}100%{opacity:1;transform:translateX(105vw)}}
+
+.galeria figure a{display:block;overflow:hidden}
+.galeria img{display:block;transition:transform .35s}
+.galeria a:hover img,.galeria a:focus-visible img{transform:scale(1.08)}
+.nave{border:1px solid var(--linha);background:var(--painel);padding:20px}
+.casco{text-align:center}
+.casco img{width:min(100%,520px);animation:flutuar 7s ease-in-out infinite}
+.casco h3{color:var(--am);font-size:1.6rem;margin:8px 0 20px}
+.tripulacao{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tripulacao article{display:grid;justify-items:center;gap:6px;padding:0 8px 12px;border-bottom:4px solid var(--c);background:linear-gradient(#0000 40%,color-mix(in srgb,var(--c) 22%,#0000))}
+.tripulacao article>div{height:260px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.tripulacao img{max-width:100%;max-height:100%;object-fit:contain}
+.tripulacao b{border:2px solid var(--c);color:var(--c);background:#000a;padding:1px 10px}
+@media(max-width:700px){.tripulacao{grid-template-columns:repeat(2,1fr)}.tripulacao article>div{height:180px}}

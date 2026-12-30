@@ -14,3 +14,6 @@ figure img{width:100%;border-radius:14px}
 
 /* Galeria: só a estrutura, estilize à vontade */
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+
+.clipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.clipes video{display:block;width:100%;aspect-ratio:16/9;background:#000}

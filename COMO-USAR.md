@@ -75,6 +75,17 @@ O formato antigo (`musica` e `nomeMusica`) continua funcionando.
 A nota vem do `games.js`. A música pode precisar de um clique para começar.
 O visual do player fica em `platinas/player.css`.
 
+## Clipes
+
+Coloque os `.mp4` em `media/platinas/nome-do-jogo/` e liste no bloco `PLATINA`:
+
+```js
+  clipes: ["clipe1.mp4", { arquivo: "clipe2.mp4", legenda: "Extração no limite" }],
+```
+
+Use vídeo MP4 em H.264. O GitHub recusa arquivos acima de 100 MB (25 MB pelo
+envio no site), e o site publicado deve ficar abaixo de 1 GB. Prefira clipes curtos.
+
 ## Se algo não aparecer
 
 - O nome do arquivo precisa ser idêntico: `Foto.JPG` é diferente de `foto.jpg`.
