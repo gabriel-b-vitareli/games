@@ -67,3 +67,7 @@ input{cursor:text;min-width:min(100%,280px)}
 .menu label:has(:checked){color:var(--ouro);font-weight:600}
 .menu label:has(:focus-visible){outline:2px solid var(--ouro)}
 .menu input{position:absolute;opacity:0;width:1px;min-width:0;height:1px}
+.agora{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.agora>img{flex:0 1 auto}
+#jogando-card{flex:1 1 280px;max-width:400px}
+#jogando-card .colecao{display:block}

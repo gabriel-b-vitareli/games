@@ -62,7 +62,25 @@ const JOGOS = [
   { nome: "Outer Wilds", id: 753640, quero: true, tenho: false },
   { nome: "Rise of the Tomb Raider", id: 391220, quero: true, tenho: true },
   { nome: "Shadow of the Tomb Raider", id: 750920, quero: true, tenho: true },
-  { nome: "Tomb Raider Game of the Year", id: 203160, quero: true, tenho: true}
+  { nome: "Tomb Raider Game of the Year", id: 203160, quero: true, tenho: true},
+
+
+  // --------------------------- JOGANDO ATUALMENTE: ------------------------------
+  { nome: "Red Dead Redemption 2", id: 1174180, jogando: true },
+  { nome: "HELLDIVERS™ 2", id: 553850, jogando: true },
+  { nome: "Need for Speed™ Rivals", id: 1262600, jogando: true },
+  { nome: "Hollow Knight: Silksong", id: 1030300, jogando: true },
+  { nome: "Hollow Knight", id: 367520, jogando: true },
+  { nome: "Beyond: Two Souls", id: 960990, jogando: true },
+  { nome: "Days Gone", id: 1259420, jogando: true },
+  { nome: "Titanfall 2", id: 1237970, jogando: true },
+  { nome: "Drunken Goddess Reflux", id: 4150720, jogando: true },
+  { nome: "Half-Life 2", id: 220, jogando: true },
+  { nome: "EA SPORTS FC™ 26", id: 3405690, jogando: true },
+  { nome: "Garry's Mod", id: 4000, jogando: true },
+  { nome: "Awaria", id: 3274300, jogando: true },
+  { nome: "LEGO® Marvel™ Super Heroes", id: 249130, jogando: true },
+  { nome: "Spaceflight Simulator", id: 1718870, jogando: true }
 
 
 ];

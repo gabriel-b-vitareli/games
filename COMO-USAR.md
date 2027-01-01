@@ -18,6 +18,7 @@
 
 - `id`: número no endereço do jogo na Steam (`/app/48000/`).
 - `favorito`: posição no top. `platinado`, `zerado`, `quero`: `true`.
+- `jogando`: `true` nos jogos que você está jogando agora.
 - `nota`: de 0 a 10, com ponto nos decimais (`8.5`), ou `null`.
 - `tenho`: nos jogos da fila, `true` se já está na sua conta.
 - Fora da Steam: use `capa: "arquivo.png"` (em `media/`) e `link: "https://..."`.

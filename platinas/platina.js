@@ -137,15 +137,14 @@
     }, 100);
     document.addEventListener("pause", e => e.target.tagName === "VIDEO" && voltarMusica(), true);
 
-    carregar(0);
-    play();
+    carregar(0); // começa sempre pausada
   }
 
   // Temas: cada um mora em temas/<nome-do-jogo>/ (tema.css e tema.js)
-  const TEMAS = ["helldivers-2"];
+  const TEMAS = ["helldivers-2", "the-walking-dead"];
   if (TEMAS.includes(slug(jogo))) {
     const base = `temas/${slug(jogo)}/tema`;
-    document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${base}.css?v=13">`);
-    document.body.append(Object.assign(document.createElement("script"), { src: `${base}.js?v=13` }));
+    document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${base}.css?v=16">`);
+    document.body.append(Object.assign(document.createElement("script"), { src: `${base}.js?v=16` }));
   }
 })();

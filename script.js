@@ -77,11 +77,12 @@ function ordenar(jogos, chave, inverter) {
 }
 
 const listas = {
+  jogando: JOGOS.filter(j => j.jogando),
   platinados: JOGOS.filter(j => j.platinado),
   zerados: JOGOS.filter(j => j.zerado),
   quero: JOGOS.filter(j => j.quero)
 };
-const nomes = { platinados: "Platinados", zerados: "Zerados", quero: "Quero jogar" };
+const nomes = { jogando: "Jogando agora", platinados: "Platinados", zerados: "Zerados", quero: "Quero jogar" };
 const pagina = document.body.dataset.pagina;
 
 $("header").innerHTML = `<a class="marca" href="${raiz}index.html">Gabriel Braga Vitareli</a><nav>${
@@ -108,12 +109,15 @@ if (pagina === "inicio") {
   });
   escolher(favoritos[0], $("#seletor button"));
 
+  // Critério das 3 capas de cada coleção (a melhor fica no meio do leque)
+  const destaque = { platinados: "nota", zerados: "metacritic", quero: "lancamento" };
   for (const [id, jogos] of Object.entries(listas)) {
     const a = document.createElement("a");
     a.className = "colecao"; a.href = `${id}.html`;
     a.innerHTML = `<b>${jogos.length}</b>${nomes[id]}<div class="leque"></div>`;
-    a.querySelector(".leque").append(...jogos.slice(-3).map(capa));
-    $("#colecoes").append(a);
+    const [um, dois, tres] = ordenar(jogos, destaque[id] || "padrao", false);
+    a.querySelector(".leque").append(...[dois, um, tres].filter(Boolean).map(capa));
+    $(id === "jogando" ? "#jogando-card" : "#colecoes").append(a);
   }
 } else if (listas[pagina]) {
   const jogos = listas[pagina];
